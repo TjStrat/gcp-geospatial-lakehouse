@@ -12,10 +12,11 @@ def test_observations_ddl_partitions_by_year_and_clusters_by_species():
     assert "MaskedY FLOAT64 NOT NULL" in ddl
 
 
-def test_iceberg_table_targets_gcs_raster_layers():
-    ddl = (SQL_DIR / "ddl" / "03_gcs_habitat_rasters_iceberg.sql").read_text(encoding="utf-8")
-    assert "table_format = 'ICEBERG'" in ddl
-    assert "GcsUri STRING NOT NULL" in ddl
+def test_biglake_object_table_targets_gcs_raster_layers():
+    ddl = (SQL_DIR / "ddl" / "03_gcs_habitat_rasters_object_table.sql").read_text(encoding="utf-8")
+    assert "CREATE EXTERNAL TABLE" in ddl
+    assert "object_metadata = 'SIMPLE'" in ddl
+    assert "geotiff/*.tif" in ddl
 
 
 def test_public_view_excludes_pii_and_exact_coordinates():

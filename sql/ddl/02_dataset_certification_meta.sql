@@ -58,14 +58,14 @@ USING (
   UNION ALL
   SELECT
     'habitat_rasters',
-    'gcs_habitat_rasters_iceberg',
+    'gcs_habitat_rasters_object_table',
     'Gold',
     'Remote Sensing & GIS',
     FALSE,
     FALSE,
     TRUE,
     CURRENT_TIMESTAMP(),
-    'BigLake Iceberg catalog over unstructured habitat raster layers stored in GCS.'
+    'BigLake Object Table cataloging unstructured habitat raster GeoTIFF layers stored in GCS.'
 ) AS src
 ON target.DatasetId = src.DatasetId AND target.TableName = src.TableName
 WHEN MATCHED THEN UPDATE SET

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gcp-geospatial-lakehouse"
 version = "0.1.0"
-description = "Clean-room GCP geospatial data engineering showcase: Cloud Run Functions ETL, BigQuery partitioning & clustering, BigLake Iceberg raster cataloging, BigQuery-native governance, and Dataplex data quality scans."
+description = "Clean-room GCP geospatial data engineering showcase: Cloud Run Functions ETL, BigQuery partitioning & clustering, BigLake Object Tables for GCS rasters, BigQuery-native governance, and Dataplex data quality scans."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

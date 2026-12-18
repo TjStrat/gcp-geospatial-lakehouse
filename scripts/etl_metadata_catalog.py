@@ -46,16 +46,16 @@ ETL_TABLE_CATALOG: dict[tuple[str, str], dict] = {
             ),
         },
     },
-    ("habitat_rasters", "gcs_habitat_rasters_iceberg"): {
+    ("habitat_rasters", "gcs_habitat_rasters_object_table"): {
         "table_note": (
-            "BigLake Apache Iceberg catalog over unstructured habitat raster layers in GCS",
-            "[Grain: 1 row per GeoTIFF/COG tile | ETL: Cataloged via BigLake GCS connection | Caveats: Binary pixels remain in GCS; join BoundingBoxWKT or SpeciesName in BigQuery]",
+            "BigLake Object Table over unstructured habitat raster GeoTIFF layers in GCS",
+            "[Grain: 1 row per GCS raster object | ETL: Cataloged via BigLake GCS connection (object_metadata = 'SIMPLE') | Caveats: Binary pixels remain in GCS; extract custom species_name/layer_name from object metadata array]",
         ),
-        "std_derived": ["SpeciesName"],
+        "std_derived": [],
         "columns": {
-            "GcsUri": (
+            "uri": (
                 "Cloud Storage object URI",
-                "[ETL: Points to unstructured GeoTIFF/COG asset in GCS]",
+                "[ETL: Managed automatically by BigLake Object Table pointing to GeoTIFF/COG asset in GCS]",
             ),
         },
     },
