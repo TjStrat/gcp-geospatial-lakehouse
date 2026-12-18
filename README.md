@@ -38,21 +38,24 @@ flowchart LR
 
 ## Quickstart (Local Verification — No GCP Account Required)
 
-```bash
-# 1. Create a virtual environment and install dev dependencies
+Run these commands from the repository root in **Windows PowerShell** (calling `.venv\Scripts\python.exe` directly avoids PowerShell script-execution policy errors):
+
+```powershell
+# 1. Create a virtual environment and install dependencies
 python -m venv .venv
-.venv\Scripts\activate  # Windows PowerShell
-pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
 # 2. Generate a deterministic synthetic dataset preview
-python src/synthetic_data.py
+.\.venv\Scripts\python.exe src\synthetic_data.py
 
 # 3. Preview the on-demand Dataplex Quality Scan payload (dry-run)
-python scripts/sync_dataplex_scans.py --dry-run
+.\.venv\Scripts\python.exe scripts\sync_dataplex_scans.py --dry-run
 
 # 4. Run the full test suite (ETL, masking, DQ rules, SQL governance checks)
-pytest -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
+
+*(On macOS/Linux, replace `.\.venv\Scripts\python.exe` with `./.venv/bin/python`.)*
 
 ---
 
